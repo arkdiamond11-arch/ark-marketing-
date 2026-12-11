@@ -80,6 +80,7 @@
   <script src="config.js"></script>
   <script src="poster.js"></script>
   <script src="shopmore.js"></script>
+  <script src="shopdeals.js"></script>
   <script>
   /* A shop's own page (no login): its orders in work with the step and
      delivery date, a CAD waiting for its OK, pieces on approval, repairs
@@ -219,8 +220,10 @@
       var done = (d.orders || []).filter(function (o) { return o.status === 'delivered'; });
       var h = langBar();
       if (d.payment && d.payment.due_by) h += '<div class="card pay">💳 ' + esc(t('Payment due by') + ' ' + day(d.payment.due_by)) + '</div>';
+      if (window.ShopDeals) h += ShopDeals.deals(d, lang);   // update 25: flash deals
       if (d.rate && window.ArkPoster) h += '<div class="card extra"><span class="ic">📈</span><div><b>' + esc(t("Today's rate card for your shop")) + '</b><span>' + esc(t("With your shop's name — for your WhatsApp status")) + '</span></div><button class="go" data-po="1">' + esc(t('Make it')) + '</button></div>';
       if (d.showroom) h += '<div class="card extra"><span class="ic">🛍</span><div><b>' + esc(t('Your showroom for your customers')) + '</b><span>' + esc(t("Our designs under your shop's name — share it with your customers")) + '</span></div><button class="go" data-sr="' + esc(d.showroom) + '">' + esc(t('Share')) + '</button></div>';
+      if (d.showroom && window.ShopDeals) h += ShopDeals.showroom(d, lang);   // update 25: its prices, its margin, old gold
       if (open.length) h += '<h2>' + esc(t('Orders in work')) + '</h2>' + open.map(function (o) { return orderCard(o, steps); }).join('');
       if ((d.memos || []).length) {
         var today = new Date(); today.setHours(0, 0, 0, 0);
@@ -257,6 +260,7 @@
       });
       main.querySelectorAll('[data-tr]').forEach(function (bt) { bt.onclick = function () { trackFor(bt.dataset.tr); }; });
       if (window.ShopMore) ShopMore.wire(main, { db: db, token: token, data: data, lang: lang, redraw: draw });
+      if (window.ShopDeals) ShopDeals.wire(main, { db: db, token: token, data: data, lang: lang, redraw: draw });
       main.querySelectorAll('[data-sr]').forEach(function (bt) { bt.onclick = function () { shareOut(t('See our new designs') + ' — ' + (data.shop || ''), new URL('showroom.html#' + bt.dataset.sr, location.href).href); }; });
       main.querySelectorAll('[data-po]').forEach(function (bt) { bt.onclick = posterSheet; });
       main.querySelectorAll('img.pic').forEach(function (im) {

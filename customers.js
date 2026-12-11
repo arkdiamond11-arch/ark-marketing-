@@ -39,7 +39,7 @@ async function stockCategories() {
   return [...m.entries()].sort((a, b) => b[1] - a[1]).map((x) => x[0]);
 }
 function showroomText(s) {
-  return 'Namaste 🙏\nYour own showroom link — share it with your customers. They see our latest designs under your shop\'s name (no rates); ' +
+  return 'Namaste 🙏\nYour own showroom link — share it with your customers. They see our latest designs under your shop\'s name' + (s.show_price ? ', with today\'s prices; ' : ' (no rates); ') +
     'when they like a piece, they tap ❤ and the list comes to you on WhatsApp.\n' + showroomUrl(s.token) + '\n— ' + bizName();
 }
 async function showroomOpen(clientId) {
@@ -61,6 +61,7 @@ async function showroomOpen(clientId) {
     '<div class="field"><label>Title on top</label><input type="text" id="sr-title" maxlength="80" autocomplete="off" value="' + esc((s && s.title) || '') + '" placeholder="e.g. Our new collection"></div>' +
     '<div class="field"><label>Which pieces</label><div class="bf-days sr-cats">' + chip('', 'All in stock') + cats.map((k) => chip(k, k)).join('') + '</div></div>' +
     '<label class="sw-row"><span class="sw-t"><b>Show the weights</b><span>Gross and net weight under each piece</span></span><input type="checkbox" class="sw" id="sr-wt"' + (!s || s.show_wt ? ' checked' : '') + '></label>' +
+    (typeof showroomPriceFields === 'function' ? showroomPriceFields(s) : '') +   // update 25: prices, the shop's margin, old gold (prices.js)
     '<div class="modal-actions">' + (s ? '<button class="btn btn-secondary" data-m="onoff">' + (s.active ? 'Stop the link' : 'Turn it on again') + '</button>' : '<button class="btn btn-secondary" data-m="no">Cancel</button>') +
     '<button class="btn btn-primary" data-m="yes">' + (s ? 'Save' : 'Make the link') + '</button></div>');
   ov.querySelectorAll('.sr-cats .chip-btn').forEach((b) => {
@@ -91,7 +92,7 @@ async function showroomOpen(clientId) {
   }
   q('yes').onclick = async (e) => {
     e.target.disabled = true;
-    const row = { title: $('#sr-title').value.trim() || null, cats: [...sel].slice(0, 40), show_wt: $('#sr-wt').checked };
+    const row = Object.assign({ title: $('#sr-title').value.trim() || null, cats: [...sel].slice(0, 40), show_wt: $('#sr-wt').checked }, typeof showroomPriceRow === 'function' ? showroomPriceRow() : {});
     const res = s ? await db.from('showrooms').update(row).eq('client_id', cl.id).select('*').maybeSingle()
       : await db.from('showrooms').insert(Object.assign({ client_id: cl.id, created_by: S.me.id }, row)).select('*').maybeSingle();
     if (res.error || !res.data) { e.target.disabled = false; toast('Could not save — try again.', 'err'); return; }
@@ -116,7 +117,7 @@ async function renderShowrooms() {
   (seen.data || []).forEach((x) => v.set(x.ref_id, (v.get(x.ref_id) || 0) + 1));
   (lists.data || []).forEach((x) => l.set(x.client_id, (l.get(x.client_id) || 0) + 1));
   const list = data || [];
-  c.innerHTML = '<button class="btn btn-primary" data-action="sr-new" style="margin-bottom:12px">＋ Showroom link for a shop</button>' +
+  c.innerHTML = '<button class="btn btn-primary" data-action="sr-new" style="margin-bottom:12px">＋ Showroom link for a shop</button>' + (typeof priceListCard === 'function' ? priceListCard() : '') +
     '<p class="hint">Each shop shares its own link with its customers — its name on top, your pieces in stock inside. What they like comes to you (Sales → From the showrooms).</p>' +
     (list.length ? list.map((s) => '<div class="card rc-item tap" data-action="sr-open" data-id="' + s.client_id + '"><div><b class="noi18n">' + esc((s.clients || {}).trade_name || '—') + '</b>' +
       '<div class="rc-sub">' + esc([s.active ? 'Link on' : 'Link stopped', 'opened ' + (v.get(s.client_id) || 0) + ' times', (l.get(s.client_id) || 0) + ' lists'].join(' · ')) + '</div></div><span class="mr-go">›</span></div>').join('')

@@ -67,6 +67,15 @@
     .zoom img { max-width: 100vw; max-height: 100vh; display: block; }
     .zoom .nav { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, .2); color: #fff; font-size: 22px; cursor: pointer; }
     .zoom .prev { left: 8px; } .zoom .next { right: 8px; }
+    .bd .pr { color: var(--ink); font-weight: 800; font-size: 15px; margin-top: 3px; }
+    .og { display: flex; align-items: center; gap: 12px; background: #fff; border-radius: 14px; padding: 12px 14px; margin: 0 0 12px; box-shadow: 0 1px 3px rgba(40,20,30,.08); cursor: pointer; border: 1.5px solid #ecd9a6; }
+    .og .ic { font-size: 26px; } .og div { flex: 1; } .og b { display: block; } .og span { color: var(--muted); font-size: 13px; }
+    .og .go { color: var(--head); font-weight: 800; white-space: nowrap; }
+    .kts { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
+    .kts button { border: 1.5px solid var(--line); background: #fff; border-radius: 999px; padding: 7px 13px; font: inherit; cursor: pointer; }
+    .kts button.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .ogv { margin-top: 14px; background: #fbf6ea; border-radius: 12px; padding: 12px 14px; text-align: center; }
+    .ogv b { display: block; font-size: 26px; } .ogv span { color: var(--muted); font-size: 13px; }
   </style>
 </head>
 <body>
@@ -95,7 +104,12 @@
         'Nothing to show just now — please ask the shop.': 'अभी दिखाने को कुछ नहीं — कृपया दुकान से पूछें।',
         'Hello': 'नमस्ते', 'I liked these pieces on your showroom link:': 'मुझे आपके शोरूम लिंक पर ये पीस पसंद आए:', 'Code': 'कोड', 'Loading…': 'लोड हो रहा है…',
         'Gold': 'सोना', 'Silver': 'चांदी', 'Platinum': 'प्लैटिनम', 'Yellow': 'पीला', 'Rose': 'रोज़', 'White': 'सफ़ेद', 'Two tone': 'दो रंग',
-        'Natural': 'नैचुरल', 'Lab-grown': 'लैब-ग्रोन', 'diamonds': 'डायमंड'
+        'Natural': 'नैचुरल', 'Lab-grown': 'लैब-ग्रोन', 'diamonds': 'डायमंड',
+        "Prices at today's gold rate, with GST — they change with the rate.": 'दाम आज के सोने के भाव पर, GST सहित — भाव के साथ बदलते हैं।',
+        'Price': 'दाम', 'What is your old gold worth?': 'आपका पुराना सोना कितने का है?', "At today's gold rate": 'आज के सोने के भाव पर', 'Work it out': 'देखें',
+        'Your old gold': 'आपका पुराना सोना', 'Weight (g)': 'वज़न (ग्राम)', 'Purity': 'शुद्धता', 'About': 'लगभग',
+        'The shop tests it and tells you the final value.': 'दुकान जाँच कर अंतिम कीमत बताएगी।', 'Ask the shop on WhatsApp': 'दुकान से WhatsApp पर पूछें', 'Close': 'बंद करें',
+        'I have old gold': 'मेरे पास पुराना सोना है', 'your calculator says about': 'आपके कैलकुलेटर के हिसाब से लगभग', 'When can I come?': 'मैं कब आऊँ?', 'Write the weight': 'वज़न लिखें'
       },
       gu: {
         'Showroom': 'શોરૂમ', 'All': 'બધા', 'Tap ❤ on what you like, then send your list to the shop.': 'જે ગમે તેના પર ❤ ટૅપ કરો, પછી તમારી યાદી દુકાનને મોકલો.',
@@ -110,7 +124,12 @@
         'Nothing to show just now — please ask the shop.': 'હમણાં બતાવવા માટે કંઈ નથી — કૃપા કરીને દુકાનને પૂછો.',
         'Hello': 'નમસ્તે', 'I liked these pieces on your showroom link:': 'મને તમારી શોરૂમ લિંક પર આ પીસ ગમ્યા:', 'Code': 'કોડ', 'Loading…': 'લોડ થાય છે…',
         'Gold': 'સોનું', 'Silver': 'ચાંદી', 'Platinum': 'પ્લેટિનમ', 'Yellow': 'પીળું', 'Rose': 'રોઝ', 'White': 'સફેદ', 'Two tone': 'બે રંગ',
-        'Natural': 'નેચરલ', 'Lab-grown': 'લેબ-ગ્રોન', 'diamonds': 'ડાયમંડ'
+        'Natural': 'નેચરલ', 'Lab-grown': 'લેબ-ગ્રોન', 'diamonds': 'ડાયમંડ',
+        "Prices at today's gold rate, with GST — they change with the rate.": 'ભાવ આજના સોનાના ભાવે, GST સાથે — ભાવ સાથે બદલાય છે.',
+        'Price': 'ભાવ', 'What is your old gold worth?': 'તમારું જૂનું સોનું કેટલાનું છે?', "At today's gold rate": 'આજના સોનાના ભાવે', 'Work it out': 'જુઓ',
+        'Your old gold': 'તમારું જૂનું સોનું', 'Weight (g)': 'વજન (ગ્રામ)', 'Purity': 'શુદ્ધતા', 'About': 'આશરે',
+        'The shop tests it and tells you the final value.': 'દુકાન તપાસીને અંતિમ કિંમત કહેશે.', 'Ask the shop on WhatsApp': 'દુકાનને WhatsApp પર પૂછો', 'Close': 'બંધ કરો',
+        'I have old gold': 'મારી પાસે જૂનું સોનું છે', 'your calculator says about': 'તમારા કેલ્ક્યુલેટર મુજબ આશરે', 'When can I come?': 'હું ક્યારે આવું?', 'Write the weight': 'વજન લખો'
       }
     };
     var lang = 'en';
@@ -127,6 +146,7 @@
       return false;
     }
     function waNo(p) { var d = String(p || '').replace(/\D/g, ''); if (d.length === 10) d = '91' + d; return d.length >= 11 ? d : ''; }
+    function rs(v) { return '₹ ' + Math.round(Number(v) || 0).toLocaleString('en-IN'); }   // update 25: prices
 
     var c = window.APP_CONFIG || {};
     var token = (location.hash || '').replace(/^#/, '').trim().toLowerCase();
@@ -173,7 +193,8 @@
       if (cats.length > 1) h += '<div class="cats"><button data-c="" class="' + (cat ? '' : 'on') + '">' + esc(t('All')) + '</button>' + cats.map(function (x) {
         return '<button data-c="' + esc(x) + '" class="' + (cat === x ? 'on' : '') + '">' + esc(x) + '</button>';
       }).join('') + '</div>';
-      h += '<p class="hint">' + esc(t('Tap ❤ on what you like, then send your list to the shop.')) + '</p>';
+      if (d.old_gold && d.rate) h += '<div class="og" data-og="1"><span class="ic">🪙</span><div><b>' + esc(t('What is your old gold worth?')) + '</b><span>' + esc(t("At today's gold rate")) + '</span></div><span class="go">' + esc(t('Work it out')) + ' ›</span></div>';
+      h += '<p class="hint">' + esc(t('Tap ❤ on what you like, then send your list to the shop.')) + ((d.items || []).some(function (it) { return it.price; }) ? ' ' + esc(t("Prices at today's gold rate, with GST — they change with the rate.")) : '') + '</p>';
       h += '<div class="grid">' + shown().map(function (it) {
         var ph = (it.photos || [])[0], u = ph ? urls[ph] : '';
         return '<div class="pc' + (liked[it.id] ? ' on' : '') + '" data-id="' + esc(it.id) + '">' +
@@ -181,7 +202,7 @@
           ((it.photos || []).length > 1 ? '<span class="more">' + it.photos.length + ' ' + esc(t('photos')) + '</span>' : '') + '</div>' +
           '<button class="heart" data-h="' + esc(it.id) + '" aria-label="❤">' + (liked[it.id] ? '♥' : '♡') + '</button>' +
           '<div class="bd"><b>' + esc(it.category || it.title || '') + '</b>' + lines(it).map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') +
-          (it.code ? '<span>' + esc(t('Code') + ' ' + it.code) + '</span>' : '') + '</div></div>';
+          (it.code ? '<span>' + esc(t('Code') + ' ' + it.code) + '</span>' : '') + (it.price ? '<span class="pr">' + esc(rs(it.price)) + '</span>' : '') + '</div></div>';
       }).join('') + '</div>' + contact();
       main.innerHTML = h;
       wire();
@@ -196,6 +217,39 @@
         bt.onclick = function () { var id = bt.dataset.h; if (liked[id]) delete liked[id]; else liked[id] = true; remember(); errMsg = ''; draw(); };
       });
       main.querySelectorAll('[data-z]').forEach(function (el) { el.onclick = function () { zoom(el.dataset.z, 0); }; });
+      main.querySelectorAll('[data-og]').forEach(function (el) { el.onclick = oldGold; });
+    }
+    /* update 25: the old gold calculator — weight × purity × today's 24K rate, less the shop's % */
+    var og = { g: '', k: 91.6 };
+    function oldGold() {
+      var old = document.querySelector('.sheet'); if (old) old.remove();
+      var s = document.createElement('div'); s.className = 'sheet';
+      var KS = [[99.5, '24K'], [91.6, '22K'], [75, '18K'], [58.5, '14K']];
+      function value() { var w = Number(String(og.g).replace(/[^\d.]/g, '')); if (!(w > 0) || !data.rate) return 0; return Math.round(w * og.k / 100 * Number(data.rate.r24) * (1 - Number((data.old_gold || {}).less || 0) / 100) / 10) * 10; }
+      function paint() {
+        var v = value();
+        s.querySelector('#og-v').innerHTML = v ? '<span>' + esc(t('About')) + '</span><b>' + esc(rs(v)) + '</b><span>' + esc(t('The shop tests it and tells you the final value.')) + '</span>' : '<span>' + esc(t('Write the weight')) + '</span>';
+        s.querySelectorAll('.kts button').forEach(function (b) { b.classList.toggle('on', Number(b.dataset.k) === og.k); });
+        var wa = waNo(data.phone), go = s.querySelector('#og-wa');
+        go.disabled = !v || !wa;
+      }
+      s.innerHTML = '<div class="in"><h3>🪙 ' + esc(t('Your old gold')) + '</h3>' +
+        '<label for="og-g">' + esc(t('Weight (g)')) + '</label><input id="og-g" inputmode="decimal" maxlength="10" value="' + esc(og.g) + '" placeholder="e.g. 12.5">' +
+        '<label>' + esc(t('Purity')) + '</label><div class="kts">' + KS.map(function (x) { return '<button data-k="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div>' +
+        '<div class="ogv" id="og-v"></div>' +
+        '<div class="row"><button class="ghost" id="og-x">' + esc(t('Close')) + '</button><button class="send" id="og-wa">' + esc(t('Ask the shop on WhatsApp')) + '</button></div></div>';
+      document.body.appendChild(s);
+      s.onclick = function (e) { if (e.target === s) s.remove(); };
+      s.querySelector('#og-g').oninput = function (e) { og.g = e.target.value; paint(); };
+      s.querySelectorAll('.kts button').forEach(function (b) { b.onclick = function () { og.k = Number(b.dataset.k); paint(); }; });
+      s.querySelector('#og-x').onclick = function () { s.remove(); };
+      s.querySelector('#og-wa').onclick = function () {
+        var v = value(), wa = waNo(data.phone); if (!v || !wa) return;
+        var k = (KS.filter(function (x) { return x[0] === og.k; })[0] || [0, ''])[1];
+        var text = t('Hello') + ' ' + (data.shop || '') + ',\n' + t('I have old gold') + ': ' + og.g + ' g ' + k + ' — ' + t('your calculator says about') + ' ' + rs(v) + '. ' + t('When can I come?');
+        window.open('https://wa.me/' + wa + '?text=' + encodeURIComponent(text), '_blank');
+      };
+      paint();
     }
     function contact() {
       var ph = String((data && data.phone) || '').replace(/[^\d+]/g, '');
@@ -236,7 +290,7 @@
     }
     function listText(items) {
       return items.map(function (it, i) {
-        return (i + 1) + '. ' + [it.category || it.title || '', it.code ? t('Code') + ' ' + it.code : '', [t(it.metal || 'Gold'), kt(it.purity)].filter(Boolean).join(' ')].filter(Boolean).join(' — ');
+        return (i + 1) + '. ' + [it.category || it.title || '', it.code ? t('Code') + ' ' + it.code : '', [t(it.metal || 'Gold'), kt(it.purity)].filter(Boolean).join(' '), it.price ? rs(it.price) : ''].filter(Boolean).join(' — ');
       });
     }
     function ask() {

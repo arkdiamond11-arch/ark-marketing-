@@ -465,13 +465,14 @@ async function renderToday() {
     html += '<div class="empty"><div class="big">🌤️</div>No pending reminders.<br>Log an interaction and add follow-ups — they will appear here.</div>';
   }
   c.innerHTML = (typeof eventBannerHTML === 'function' ? eventBannerHTML() : '') + '<div id="today-work"></div><div id="today-day"></div><div id="today-team"></div>' +
-    '<div id="today-late"></div><div id="today-stuck"></div><div id="today-summary"></div><div id="today-rate"></div><div id="today-cash"></div><div id="today-targets"></div><div id="today-fest"></div><div id="today-wishes"></div>' +
+    '<div id="today-late"></div><div id="today-stuck"></div><div id="today-summary"></div><div id="today-rate"></div><div id="today-gold"></div><div id="today-cash"></div><div id="today-targets"></div><div id="today-fest"></div><div id="today-wishes"></div>' +
     '<div id="today-pay"></div><div id="today-orders"></div><div id="today-repairs"></div><div id="today-approvals"></div>' + html +
     '<div id="today-reorder"></div><div id="today-visits"></div><div id="today-sleep"></div>';
   if (typeof loadTodayWork === 'function') loadTodayWork();   // work given to me (update 20)
   if (typeof renderTodaySummary === 'function') renderTodaySummary($('#today-summary'));
   if (typeof renderMyTargets === 'function' && appOn('targets')) renderMyTargets($('#today-targets'));
   if (typeof renderTodayRate === 'function') renderTodayRate($('#today-rate'));
+  if (typeof goldPosToday === 'function') goldPosToday($('#today-gold'));   // over the gold limit (goldpos.js)
   if (typeof renderTodayCash === 'function') renderTodayCash($('#today-cash'));
   if (typeof loadTodayPay === 'function' && appOn('payments')) loadTodayPay();
   if (typeof loadTodayOrders === 'function') loadTodayOrders();

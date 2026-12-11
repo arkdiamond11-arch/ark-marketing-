@@ -105,10 +105,13 @@ function dpTools(k) {
     T(fn('renderBrief'), 'vb-pick', '📋', 'Before a visit', 'One page on a shop: what to talk about, dues, orders, what it buys');
     T(on('x24'), 'ra-list', '🔔', 'Rate alerts', 'Shops that asked to know when gold reaches a rate');
     T(on('x24'), 'ex-list', '🔄', 'Exchange requests', 'Pieces shops could not sell and want to change');
+    T(on('dealsOn'), 'dl-list', '⚡', 'Flash deals', 'Old stock at less making, till a time — the first shop to tap gets it');
     closing(); tgt();
   } else if (k === 'accounts') {
     toCollect(); billList(); cash(); closing(); rate();
     register();
+    T(on('goldPosOn'), 'gp-open', '⚖️', 'Gold position', 'Your net gold — and what a ₹ 100 move in the rate does to it');
+    T(on('bankOn'), 'bs-open', '🏦', 'Bank statement', 'Upload it — the money that came in is matched to the shops');
     T(on('x22'), 'og-new', '🪙', 'Old gold from a shop', 'Tested purity and melting loss — on the shop\'s account');
     T(on('x22'), 'op-list', '📒', 'Old dues of shops', 'What each shop owed before the app');
     profit(); T(own && on('x22'), 'pnl-open', '📊', 'Profit & loss', 'Each month: the margin on the bills less what was spent');
@@ -121,6 +124,7 @@ function dpTools(k) {
     T(m, 'cb-move', '⇄', 'Move money', 'Cash into the bank, or out of it');
     T(m, 'cb-day', '📒', 'Day book', 'Every rupee in and out, day by day');
     T(m, 'cb-accs', '🏦', 'Accounts', 'Your bank accounts and their opening balance');
+    T(m && on('bankOn'), 'bs-open', '📄', 'Bank statement', 'Upload it — the money that came in is matched to the shops');
     if (m) { cash(); expenses(); }
   } else if (k === 'purchase') {   // update 21
     const p = on('purchaseOn');
@@ -185,6 +189,7 @@ function dpTools(k) {
     T(on('x22'), 'pl-open', '📍', 'Places', 'Safe, showroom, with a salesman — what is where');
     T(on('x22'), 'pl-move', '📦', 'Move pieces', 'Scan the tags — they go to another place');
     oldStock();
+    T(on('dealsOn'), 'dl-list', '⚡', 'Flash deals', 'Old stock at less making, till a time — the first shop to tap gets it');
     T(cat && fn('catStickers'), 'dp-stickers', '🏷️', 'QR stickers', 'Print QR stickers for the pieces in stock');
     appr(); links(); value(); bag();
   } else if (k === 'team') {   // the owner's: the people
