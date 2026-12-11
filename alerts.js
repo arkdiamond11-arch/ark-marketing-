@@ -235,7 +235,7 @@ function alertOpenUrl(u) {
     if (typeof renderClosing === 'function') { S.clDay = todayStr(); showSub('Today\'s closing', renderClosing); }
     return true;
   }
-  const m = /#(dr|sl|se|ex|rf|dl|[okcwp])=([0-9a-f-]{36})/i.exec(String(u || ''));
+  const m = /#(dr|sl|se|ex|rf|dl|pb|[okcwp])=([0-9a-f-]{36})/i.exec(String(u || ''));
   if (!m || !S.me) return false;
   try { history.replaceState(history.state, '', location.pathname + location.search); } catch (e) { /* ignore */ }
   const k = m[1].toLowerCase();
@@ -249,13 +249,14 @@ function alertOpenUrl(u) {
   else if (k === 'ex') { if (typeof renderExchanges === 'function') { S.exFocus = m[2]; showSub('Exchange requests', renderExchanges); } }   // update 24
   else if (k === 'rf') { if (typeof renderReferrals === 'function') { S.rfFocus = m[2]; showSub('Shops told of by shops', renderReferrals); } }
   else if (k === 'dl') { if (typeof renderDeal === 'function') showSub('Flash deal', () => renderDeal(m[2])); }   // a shop took a flash deal piece (update 25)
+  else if (k === 'pb') { if (typeof pbOpen === 'function') pbOpen(m[2]); }   // a shop booked from a collection, or asked for a trending design (update 26)
   else if (typeof renderCampaign === 'function') showSub('Messages to shops', () => renderCampaign(m[2]));
   return true;
 }
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.addEventListener('message', (e) => { if (e.data && e.data.type === 'open') alertOpenUrl(e.data.url); });
 }
-window.addEventListener('hashchange', () => { if (/#(dr|sl|se|ex|rf|dl|wk|cl|[okcwp])=/.test(location.hash)) alertOpenUrl(location.hash); });
+window.addEventListener('hashchange', () => { if (/#(dr|sl|se|ex|rf|dl|pb|wk|cl|[okcwp])=/.test(location.hash)) alertOpenUrl(location.hash); });
 
 onAct('al-open', () => showSub('Phone alerts', renderAlerts));
 onAct('al-setup', (el) => alertSetup(el.dataset.again === '1'));

@@ -179,6 +179,7 @@ async function renderOldStock() {
   c.innerHTML = '<div class="st-tot"><div><b>' + band(0, 90).length + '</b><span>Under 3 months</span></div><div><b>' + b3.length + '</b><span>3 – 6 months</span></div>' +
     '<div><b>' + b6.length + '</b><span>Over 6 months</span></div></div>' +
     '<div class="section-label">Selling fast (last 12 months)</div>' +
+    (typeof hitsOn === 'function' && hitsOn() ? '<button type="button" class="link-btn" data-action="hl-open" style="margin:-2px 2px 10px">' + esc('The design hit list — what sells, to how many shops ›') + '</button>' : '') +
     (fast.length ? '<div class="card bf-total">' + fast.map((d) => '<div class="bf-row"><span>' + esc(d.k) + '</span><b>' + esc(d.sold + ' sold' + (d.n ? ' · ' + Math.round(d.days / d.n) + ' days' : '') + ' · ' + d.inStock + ' in stock') + '</b></div>').join('') + '</div>'
       : '<div class="empty">No sales from the stock yet.</div>') +
     (slow.length ? '<div class="section-label">Not sold in 12 months</div><div class="card bf-total">' + slow.map((d) => '<div class="bf-row"><span>' + esc(d.k) + '</span><b>' + esc(d.inStock + ' in stock') + '</b></div>').join('') + '</div>' : '') +

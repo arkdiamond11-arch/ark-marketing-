@@ -106,6 +106,7 @@ function designCardHTML(r, opt) {
     '<div class="photo-row">' +
     (!closed ? '<button class="btn btn-small btn-primary" data-action="dr-order" data-id="' + r.id + '">＋ Order / quotation</button>' : '') +
     (ph ? '<button class="btn btn-small btn-secondary" data-action="dr-wa" data-id="' + r.id + '">' + WA_SVG + ' WhatsApp</button>' : '') +
+    ((r.photo_paths || []).length && typeof psOn === 'function' && psOn() ? '<button class="btn btn-small btn-secondary" data-action="ps-like" data-b="inbox" data-p="' + esc(r.photo_paths[0]) + '">🔎 Like this in stock</button>' : '') +
     (!r.client_id && !o.onClient ? '<button class="btn btn-small btn-secondary" data-action="dr-addclient" data-id="' + r.id + '">＋ Client</button>' : '') +
     (!closed ? '<button class="btn btn-small btn-ghost" data-action="dr-set" data-id="' + r.id + '" data-s="done">✓ Done</button>' +
       '<button class="btn btn-small btn-ghost" data-action="dr-set" data-id="' + r.id + '" data-s="declined">Not doing</button>'

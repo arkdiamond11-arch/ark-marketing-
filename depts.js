@@ -106,6 +106,8 @@ function dpTools(k) {
     T(on('x24'), 'ra-list', '🔔', 'Rate alerts', 'Shops that asked to know when gold reaches a rate');
     T(on('x24'), 'ex-list', '🔄', 'Exchange requests', 'Pieces shops could not sell and want to change');
     T(on('dealsOn'), 'dl-list', '⚡', 'Flash deals', 'Old stock at less making, till a time — the first shop to tap gets it');
+    T(on('hitsOn'), 'hl-open', '🏆', 'Design hit list', 'What sells, to how many shops — and what to make more of');
+    T(on('colOn'), 'col-list', '🆕', 'New collections', 'Designs you will make — shops pre-book them on their own page');
     closing(); tgt();
   } else if (k === 'accounts') {
     toCollect(); billList(); cash(); closing(); rate();
@@ -141,6 +143,7 @@ function dpTools(k) {
     T(on('festOn'), 'fest-open-list', '🪔', 'Festival calendar', 'Selling days and days to send wishes');
     T(on('postersOn'), 'po-open', '🖼', 'Posters', 'Rate cards and festival posters with a shop\'s name');
     T(on('showroomsOn'), 'sr-list', '🛍', 'Showroom links', 'A link for each shop\'s own customers — its name on top');
+    T(on('colOn'), 'col-list', '🆕', 'New collections', 'Designs you will make — shops pre-book them on their own page');
     T(on('x24'), 'rf-list', '🤝', 'Shops told of by shops', 'Referrals from shops — and the reward for them');
     T(on('x24'), 'lv-list', '🏅', 'Levels for shops', 'Silver, Gold, Diamond — by the gold bought this year'); 
     T(on('eventsOn'), 'ev-list', '🎪', 'Exhibitions', 'Visitors and meetings at a trade show, kept together');
@@ -154,6 +157,9 @@ function dpTools(k) {
   } else if (k === 'design') {
     T(fn('renderCadDesk') && fn('renderOrders'), 'cad-desk', '📐', 'CAD desk', 'CAD to make, waiting for the shop, changes asked');
     T(on('designOn'), 'dr-open', '📥', 'Designs from shops', 'Photos of designs shops want made · the link for any shop');
+    T(on('hitsOn'), 'hl-open', '🏆', 'Design hit list', 'What sells, to how many shops — and what to make more of');
+    T(on('colOn'), 'col-list', '🆕', 'New collections', 'Designs you will make — shops pre-book them on their own page');
+    T(cat && on('psOn'), 'ps-open', '📸', 'Find by photo', 'Take a photo — the pieces in the stock that look like it');
     T(cat, 'cat-new', '🎨', 'Add a design', 'A design for the catalogue');
     T(cat, 'tab', '💎', 'Catalogue', 'Every design and piece', 'catalogue');
     board();
@@ -184,6 +190,7 @@ function dpTools(k) {
     T(cat, 'tab', '💎', 'Stock', 'Every piece, its tag and photo', 'catalogue');
     T(cat && tags, 'st-new', '➕', 'Add stock', 'A new piece from its tag');
     T(cat && tags, 'st-find', '🔎', 'Find a piece', 'By its tag or design number');
+    T(cat && on('psOn'), 'ps-open', '📸', 'Find by photo', 'Take a photo — the pieces in the stock that look like it');
     T(cat, 'cat-new', '🎨', 'Add a design', 'A design for the catalogue');
     T(st19, 'sc-list', '🔍', 'Stock check', 'Scan every tag in the safe — see what is missing');
     T(on('x22'), 'pl-open', '📍', 'Places', 'Safe, showroom, with a salesman — what is where');
@@ -209,7 +216,7 @@ function dpTools(k) {
     T(own && fn('renderReports'), 'rep-open', '🗃️', 'Reports', 'Orders, items, diamonds, delivery — filter and download');
     T(own && on('x22') && fn('renderYY'), 'yy-open', '📈', 'This year and last year', 'Sales, orders, meetings, new clients — month by month, charts');
     week(); profit(); T(own && on('x22'), 'pnl-open', '📊', 'Profit & loss', 'Each month: the margin on the bills less what was spent');
-    closing(); oldStock(); gst(); workload(); activity();
+    closing(); oldStock(); T(on('hitsOn'), 'hl-open', '🏆', 'Design hit list', 'What sells, to how many shops — and what to make more of'); gst(); workload(); activity();
   } else if (k === 'settings') {
     T(own && fn('renderBizForm'), 'biz-open', '🏢', 'Business details', 'Address, GSTIN — printed on PDFs');
     T(own && fn('renderAppSettings'), 'opt-open', '⚙️', 'App settings', 'Order steps in use · show or hide sections');

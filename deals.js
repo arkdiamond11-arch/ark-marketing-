@@ -56,6 +56,8 @@ async function renderDealPick() {
     const now = Date.now(), today = todayStr();
     P.rows = (ps.data || []).filter((p) => !inDeal.has(p.id) && !(p.hold_client && p.hold_till && p.hold_till >= today))
       .map((p) => Object.assign({ age: Math.max(0, Math.round((now - new Date(p.created_at).getTime()) / 86400000)) }, p));
+    const ok = new Set(P.rows.map((p) => p.id));
+    P.sel = new Set([...P.sel].filter((id) => ok.has(id)));   // chosen elsewhere (the hit list): only pieces that can go in a deal
   }
   const cats = [...new Set(P.rows.map((p) => p.category).filter(Boolean))];
   const rows = P.rows.filter((p) => p.age >= P.band && (!P.cat || p.category === P.cat));

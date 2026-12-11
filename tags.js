@@ -288,6 +288,7 @@ async function saveStock(next) {
       if (up.error) upFail = true; else patch.tag_photo_path = path;
     }
     if (Object.keys(patch).length) await db.from('catalogue_items').update(patch).eq('id', id);
+    if (patch.photo_paths && typeof psIndexBlob === 'function') psIndexBlob(id, patch.photo_paths[0], T.piece.blob);   // find by photo (update 26)
     // the cost — only the owner sees it (update 19)
     if (S.dbv19 && isOwner() && (numOrNull(f.dia_cost) != null || numOrNull(f.making_cost) != null)) {
       await db.from('catalogue_costs').upsert({ catalogue_id: id, dia_cost_rate: numOrNull(f.dia_cost), making_cost: numOrNull(f.making_cost), updated_by: S.me.id }, { onConflict: 'catalogue_id' });

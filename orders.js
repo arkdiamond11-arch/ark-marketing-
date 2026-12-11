@@ -504,11 +504,12 @@ function startNewOrder(client, typeKey, replace) {
   S.ord = {
     id: null, orderNo: null, status: null, oldItemIds: [], oldCatIds: [], fromPick: pick && !pick.kind ? pick.id : null,
     fromDesign: pick && pick.kind === 'design' ? pick.id : null, fromStock: pick && pick.kind === 'stock' ? pick.id : null,   // update 16 (inbox.js)
+    fromPrebook: pick && pick.kind === 'prebook' ? pick.id : null,   // update 26 (collections.js)
     client: { id: client.id, trade_name: client.trade_name, city: client.city },
     items: pick && pick.items.length ? pick.items : [blankItem()],
     o: { order_date: todayStr(), due_date: '', karigar_id: '', vendor_id: '', notes: pick && pick.note ? pick.note : '' },
   };
-  S.formState = { o_type: typeKey ? OTYPE_LABEL[typeKey] : null, o_metal: 'Gold', o_purity: '22K', o_jw_purity: '22K' };
+  S.formState = { o_type: typeKey ? OTYPE_LABEL[typeKey] : null, o_metal: 'Gold', o_purity: (pick && pick.purity) || '22K', o_jw_purity: '22K' };
   if (pending && pending.length && typeof addCatItemsToOrder === 'function') addCatItemsToOrder(pending);
   S.formState.o_color = commonColor(S.ord.items) || null;
   showSub('New Order', renderOrderForm, replace);
@@ -1045,13 +1046,14 @@ async function saveOrder(asQuote, credit) {
     order_id: id, status: isNew ? status : null,
     note: isNew ? (asQuote ? 'Quotation created' : 'Order created') + (S.ord.repeatOf ? ' · ' + ordNo(S.ord.repeatOf) + ' repeated' : '') +
       (S.ord.fromPick ? ' · From the designs the shop picked' : '') + (S.ord.fromDesign ? ' · From a design the shop sent' : '') +
-      (S.ord.fromStock ? ' · From the shop\'s ready-stock choice' : '') + crNote
+      (S.ord.fromStock ? ' · From the shop\'s ready-stock choice' : '') + (S.ord.fromPrebook ? ' · From the shop\'s pre-booking' : '') + crNote
       : 'Details edited' + (dueMoved ? ' · ' + (typeof dueChangeText === 'function' ? dueChangeText(S.ord.origDue, row.due_date) : 'Delivery date changed') : ''),
     created_by: S.me.id,
   });
   if (isNew && S.ord.fromPick && typeof pickOrdered === 'function') await pickOrdered(S.ord.fromPick, id, S.ord.client.id);
   if (isNew && S.ord.fromDesign && typeof designOrdered === 'function') await designOrdered(S.ord.fromDesign, id, S.ord.client.id);
   if (isNew && S.ord.fromStock && typeof stockOrdered === 'function') await stockOrdered(S.ord.fromStock, id);
+  if (isNew && S.ord.fromPrebook && typeof prebookOrdered === 'function') await prebookOrdered(S.ord.fromPrebook, id);
 
   if (!itErr) {
     toast(photoFail ? 'Saved — but a design photo could not be uploaded.' : (isNew ? (asQuote ? 'Quotation saved ✓' : 'Order saved ✓') : 'Saved ✓'), photoFail ? 'err' : 'ok');

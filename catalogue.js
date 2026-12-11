@@ -340,9 +340,10 @@ async function saveCatItem() {
     if (p.path) { paths.push(p.path); continue; }
     const path = id + '/' + Date.now() + '-' + i + '.jpg';
     const { error } = await db.storage.from('catalogue').upload(path, p.blob, { contentType: 'image/jpeg' });
-    if (error) upFail = true; else paths.push(path);
+    if (error) upFail = true; else { paths.push(path); p.path = path; p.fresh = true; }
   }
   await db.from('catalogue_items').update({ photo_paths: paths }).eq('id', id);
+  if (typeof psIndexBlob === 'function') F.photos.filter((p) => p.fresh).forEach((p) => psIndexBlob(id, p.path, p.blob));   // find by photo (update 26)
   if (F.removed.length) db.storage.from('catalogue').remove(F.removed);
   toast(upFail ? 'Saved — but a photo could not be uploaded.' : (F.id ? 'Design updated ✓' : 'Design added ✓'), upFail ? 'err' : 'ok');
   S.catForm = null;
